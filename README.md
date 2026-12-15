@@ -1,4 +1,11 @@
-# K-GUARD
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/logo-horizontal-dark.svg">
+    <img src="docs/assets/brand/logo-horizontal-light.svg" alt="K-GUARD" width="320" height="88">
+  </picture>
+</h1>
+
+[Identité visuelle et fichiers du logo](docs/identite-visuelle.md)
 
 **Auditer le comportement d’une mise à jour de dépendances avant de l’intégrer.**
 
