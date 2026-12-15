@@ -4,7 +4,27 @@
 
 K-GUARD est un projet d’audit dynamique et de confinement sur Linux destiné aux mainteneurs de logiciels libres et aux petites équipes. Le premier parcours compare deux installations npm dans des environnements jetables. Il met en évidence ce qui change, ce que la politique de confinement a refusé et les opérations que la collecte n’a pas couvertes.
 
-**État du projet — conception.** Le code, les paquets d’installation, les versions supportées et le schéma de rapport restent à publier. Ce README décrit la conception proposée et la feuille de route.
+## Coming soon · Premier prototype
+
+**État actuel · En conception.** La documentation d’architecture et la feuille de route sont disponibles. Le premier prototype exécutable reste à construire. Les versions installables et les dates de sortie seront annoncées dans les [releases GitHub](https://github.com/alphaomegacorporate/k-guard/releases).
+
+| Jalon | État | Résultat attendu |
+| --- | --- | --- |
+| Conception | Documentée | Périmètre npm, frontières de confiance et parcours d’audit décrits. |
+| Prototype npm | À venir | Deux installations isolées, comparées dans un rapport local. |
+| Alpha | Planifiée | Installation reproductible, profils Linux testés et export JSON versionné. |
+| Pilote | Planifié | Audits de mises à jour réelles par de petites équipes. |
+| V1 | Planifiée | CLI, format de rapport et procédures de maintenance stabilisés. |
+
+```mermaid
+flowchart LR
+    Design["Conception · documentée"] --> Prototype["Prototype npm · prochain jalon"]
+    Prototype --> Alpha["Alpha · planifiée"]
+    Alpha --> Pilot["Pilote · planifié"]
+    Pilot --> V1["V1 · planifiée"]
+```
+
+[Architecture du MVP](docs/architecture.md) · [Suivi des travaux](https://github.com/alphaomegacorporate/k-guard/milestones) · [Contribuer](docs/contributing.md)
 
 ## Sommaire
 
@@ -85,6 +105,8 @@ Un résultat d’exécution et une qualité de collecte sont deux informations i
 Pour la comparaison, les identifiants éphémères comme les PID et les chemins temporaires seront normalisés en conservant la provenance des observations. Les répétitions éventuelles doivent distinguer les écarts reproductibles des comportements variables. Les runs effectués sous des profils ou des versions d’environnement incompatibles doivent être marqués comme tels. Chaque audit ne couvre que le comportement exercé par les entrées, la politique et la durée déclarées.
 
 ## Architecture
+
+La [spécification d’architecture](docs/architecture.md) décrit le flux de données, le cycle de vie d’un job, les responsabilités des composants et l’ordre de mise en œuvre.
 
 | Composant | Rôle et frontière |
 | --- | --- |
@@ -170,6 +192,8 @@ Les périodes sont des cibles de travail à partir du lancement, à ajuster d’
 | Mois 9 à 12 | Stabilisation de la CLI, du format de rapport et des procédures de maintenance. Sélection d’une extension. | Le cœur peut être installé, vérifié et maintenu à partir des ressources publiques du projet. |
 
 ## Contribution et maintenance
+
+Les contributions partent d’une branche créée depuis `develop`. Elles sont proposées par pull request vers `develop`, avec une approbation requise avant fusion. Les publications passent ensuite de `develop` vers `main`, où seul le mainteneur autorisé peut fusionner. Le [guide de contribution](docs/contributing.md) détaille la procédure et le suivi des jalons.
 
 Les contributions les plus utiles à ce stade sont des cas d’usage concrets de revue de dépendances, des retours sur le modèle de menace, des scénarios de test reproductibles et des retours de compatibilité Linux. Un scénario de test partagé doit employer des artefacts publiables et des secrets synthétiques. Un retour de compatibilité doit préciser les versions de distribution, de noyau, de Node.js et de npm, ainsi que le résultat attendu et celui observé.
 
